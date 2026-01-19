@@ -1,0 +1,17 @@
+[Unit]
+Description=LTX-Video Web Application
+After=network.target
+
+[Service]
+Type=simple
+User=administrator
+WorkingDirectory=/nvme0n1-disk/LTX-Video
+Environment="PATH=/home/administrator/miniconda3/envs/ltx/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/home/administrator/miniconda3/envs/ltx/bin/python web_app/backend/server.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/nvme0n1-disk/LTX-Video/logs/ltx-video-web.log
+StandardError=append:/nvme0n1-disk/LTX-Video/logs/ltx-video-web-error.log
+
+[Install]
+WantedBy=multi-user.target

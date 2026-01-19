@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTX-Video - AI Video Generation</title>
+    <link rel="stylesheet" href="/frontend/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">⚡ LTX-Video</a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link active">Home</a></li>
+                <li><a href="/text-to-video" class="nav-link">Text-to-Video</a></li>
+                <li><a href="/image-to-video" class="nav-link">Image-to-Video</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="page-wrapper">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="text-center" style="margin-bottom: 4rem;">
+                <h1 style="font-size: 4rem; margin-bottom: 1rem;">
+                    Create Stunning Videos with AI
+                </h1>
+                <p style="font-size: 1.25rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem;">
+                    Transform your ideas into high-quality videos using state-of-the-art AI technology
+                </p>
+                <div class="flex items-center justify-center gap-2">
+                    <a href="/text-to-video" class="btn btn-primary" style="font-size: 1.125rem; padding: 1rem 2rem;">
+                        🎬 Start Creating
+                    </a>
+                    <a href="#features" class="btn btn-secondary" style="font-size: 1.125rem; padding: 1rem 2rem;">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+
+            <!-- GPU Status -->
+            <div class="card" style="margin-bottom: 3rem;">
+                <div class="card-header">
+                    <h3 class="card-title">🖥️ System Status</h3>
+                    <p class="card-subtitle">Real-time GPU availability and queue information</p>
+                </div>
+                <div id="gpu-status" class="grid grid-4">
+                    <!-- GPU cards will be inserted here -->
+                </div>
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <div class="flex justify-between">
+                        <div>
+                            <span class="text-muted">Queue Length:</span>
+                            <strong id="queue-length">0</strong>
+                        </div>
+                        <div>
+                            <span class="text-muted">Running Jobs:</span>
+                            <strong id="running-jobs">0</strong>
+                        </div>
+                        <div>
+                            <span class="text-muted">Completed:</span>
+                            <strong id="completed-jobs">0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div id="features" class="grid grid-2" style="margin-bottom: 3rem;">
+                <div class="card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📝</div>
+                    <h3>Text-to-Video</h3>
+                    <p>Generate videos from text prompts. Describe your vision and watch it come to life.</p>
+                    <a href="/text-to-video" class="btn btn-secondary mt-1">Try Now →</a>
+                </div>
+                <div class="card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🖼️</div>
+                    <h3>Image-to-Video</h3>
+                    <p>Animate your images with AI. Upload an image and add motion with text prompts.</p>
+                    <a href="/image-to-video" class="btn btn-secondary mt-1">Try Now →</a>
+                </div>
+            </div>
+
+            <!-- Features List -->
+            <div class="card">
+                <h3 class="card-title">✨ Features</h3>
+                <div class="grid grid-3" style="margin-top: 1.5rem;">
+                    <div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">⚡ Smart GPU Queue</h4>
+                        <p style="font-size: 0.875rem;">Automatic GPU assignment with intelligent queueing</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">🎯 High Quality</h4>
+                        <p style="font-size: 0.875rem;">Generate up to 1080p videos with 121+ frames</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">⏱️ Real-time Status</h4>
+                        <p style="font-size: 0.875rem;">Track your generation progress in real-time</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">🔄 Multiple GPUs</h4>
+                        <p style="font-size: 0.875rem;">4x A100 GPUs for parallel processing</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">🎨 Customizable</h4>
+                        <p style="font-size: 0.875rem;">Control resolution, frames, and generation steps</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">💾 Easy Download</h4>
+                        <p style="font-size: 0.875rem;">Download your videos instantly after generation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update GPU status every 3 seconds
+        async function updateStatus() {
+            try {
+                const response = await fetch('/api/queue/status');
+                const data = await response.json();
+                
+                // Update GPU cards
+                const gpuContainer = document.getElementById('gpu-status');
+                gpuContainer.innerHTML = data.gpus.map(gpu => `
+                    <div class="card" style="padding: 1rem;">
+                        <div class="flex justify-between items-center mb-1">
+                            <strong>GPU ${gpu.gpu_id}</strong>
+                            <span class="badge ${gpu.status === 'free' ? 'badge-success' : 'badge-warning'}">
+                                ${gpu.status === 'free' ? '🟢 Free' : '🔴 Busy'}
+                            </span>
+                        </div>
+                        <div style="font-size: 0.875rem; color: var(--text-muted);">
+                            <div>Memory: ${gpu.memory_percent.toFixed(1)}%</div>
+                            <div>${(gpu.memory_used_mb / 1024).toFixed(1)} / ${(gpu.memory_total_mb / 1024).toFixed(1)} GB</div>
+                            ${gpu.current_job ? `<div class="mt-1">Job: ${gpu.current_job}</div>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Update stats
+                document.getElementById('queue-length').textContent = data.queue_length;
+                document.getElementById('running-jobs').textContent = data.running_jobs;
+                document.getElementById('completed-jobs').textContent = data.completed_jobs;
+            } catch (error) {
+                console.error('Error updating status:', error);
+            }
+        }
+        
+        // Initial update and set interval
+        updateStatus();
+        setInterval(updateStatus, 3000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Add this to server.py after the /api/job/{job_id} endpoint
+
+@app.get("/api/download/{job_id}")
+async def download_video(job_id: str):
+    """Download video by job ID"""
+    job = await gpu_queue_manager.get_job_status(job_id)
+    
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found")
+    
+    if job.status != JobStatus.COMPLETED:
+        raise HTTPException(status_code=400, detail="Job not completed yet")
+    
+    if not job.output_path:
+        raise HTTPException(status_code=404, detail="Video file not found")
+    
+    # Convert URL path to file path
+    file_path = job.output_path.replace("/static/", "web_app/static/")
+    
+    if not os.path.exists(file_path):
+        raise HTTPException(status_code=404, detail="Video file not found on disk")
+    
+    return FileResponse(
+        file_path,
+        media_type="video/mp4",
+        filename=f"ltx_video_{job_id[:8]}.mp4"
+    )

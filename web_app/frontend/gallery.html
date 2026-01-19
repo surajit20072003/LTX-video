@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Gallery - LTX-Video</title>
+    <link rel="stylesheet" href="/frontend/css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="gradient-text">LTX-Video</span>
+                <span class="badge badge-info" style="margin-left: 0.5rem;">Gallery</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/text-to-video" class="nav-link">Text-to-Video</a>
+                <a href="/image-to-video" class="nav-link">Image-to-Video</a>
+                <a href="/gallery" class="nav-link active">Gallery</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 6rem;">
+        <!-- Header -->
+        <div class="text-center mb-2">
+            <h1 class="gradient-text mb-1">Video Gallery</h1>
+            <p class="text-muted">All generated videos</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="card mb-2" id="stats-card">
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div class="text-center">
+                    <div class="text-muted" style="font-size: 0.875rem;">Total Videos</div>
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--primary);" id="total-videos">0</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-muted" style="font-size: 0.875rem;">Total Size</div>
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--success);" id="total-size">0 MB</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-muted" style="font-size: 0.875rem;">Latest</div>
+                    <div style="font-size: 1rem; font-weight: 600; color: var(--text-primary);" id="latest-time">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="card mb-2">
+            <div class="flex" style="gap: 1rem; flex-wrap: wrap; align-items: center;">
+                <input type="text" id="search-input" placeholder="Search videos..."
+                    style="flex: 1; min-width: 200px; padding: 0.75rem; background: var(--bg-secondary); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-sm); color: var(--text-primary);">
+                <select id="sort-select"
+                    style="padding: 0.75rem; background: var(--bg-secondary); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-sm); color: var(--text-primary);">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="largest">Largest First</option>
+                    <option value="smallest">Smallest First</option>
+                </select>
+                <button onclick="refreshGallery()" class="btn btn-secondary">
+                    🔄 Refresh
+                </button>
+            </div>
+        </div>
+
+        <!-- Video Grid -->
+        <div id="video-grid" class="grid"
+            style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;">
+            <!-- Videos will be loaded here -->
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading-state" class="text-center" style="padding: 3rem;">
+            <div class="spinner" style="margin: 0 auto 1rem;"></div>
+            <p class="text-muted">Loading videos...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="text-center hidden" style="padding: 3rem;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">📹</div>
+            <h3>No videos found</h3>
+            <p class="text-muted">Generate your first video to see it here!</p>
+            <a href="/text-to-video" class="btn btn-primary" style="margin-top: 1rem;">
+                Generate Video
+            </a>
+        </div>
+    </main>
+
+    <script src="/frontend/js/app.js"></script>
+    <script src="/frontend/js/gallery.js"></script>
+</body>
+
+</html>

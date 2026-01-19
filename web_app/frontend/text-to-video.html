@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text-to-Video - LTX-Video</title>
+    <link rel="stylesheet" href="/frontend/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">⚡ LTX-Video</a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/text-to-video" class="nav-link active">Text-to-Video</a></li>
+                <li><a href="/image-to-video" class="nav-link">Image-to-Video</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="page-wrapper">
+        <div class="container">
+            <div class="grid grid-3" style="gap: 2rem;">
+                <!-- Left Column - Generation Form -->
+                <div style="grid-column: span 2;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">📝 Text-to-Video Generation</h2>
+                            <p class="card-subtitle">Describe your vision and let AI create a stunning video</p>
+                        </div>
+
+                        <form id="generation-form">
+                            <!-- Prompt -->
+                            <div class="form-group">
+                                <label class="form-label">Prompt *</label>
+                                <textarea id="prompt" class="form-textarea"
+                                    placeholder="A cinematic drone shot flying over a misty mountain range at sunrise, golden light breaking through clouds, camera slowly panning right..."
+                                    required style="min-height: 150px;"></textarea>
+                                <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                                    <span class="text-muted" style="font-size: 0.875rem;">Be detailed and descriptive
+                                        for best results</span>
+                                    <span id="char-count" class="text-muted" style="font-size: 0.875rem;">0
+                                        characters</span>
+                                </div>
+                            </div>
+
+                            <!-- Resolution -->
+                            <div class="form-group">
+                                <label class="form-label">Resolution</label>
+                                <select id="resolution" class="form-select">
+                                    <option value="480p" selected>480p (704x480) - Faster</option>
+                                    <option value="720p">720p (1280x720) - Balanced</option>
+                                    <option value="1080p">1080p (1920x1080) - Best Quality</option>
+                                </select>
+                            </div>
+
+                            <!-- Number of Frames -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Number of Frames: <strong id="frames-value">121</strong>
+                                    <span class="text-muted" style="font-weight: normal;">(~5 seconds @ 25 FPS)</span>
+                                </label>
+                                <input type="range" id="num-frames" class="form-range" min="9" max="257" value="121"
+                                    step="8">
+                                <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                                    <span class="text-muted" style="font-size: 0.875rem;">9 frames</span>
+                                    <span class="text-muted" style="font-size: 0.875rem;">257 frames</span>
+                                </div>
+                            </div>
+
+                            <!-- Inference Steps -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Inference Steps: <strong id="steps-value">30</strong>
+                                    <span class="text-muted" style="font-weight: normal;">(More = Better Quality)</span>
+                                </label>
+                                <input type="range" id="steps" class="form-range" min="10" max="50" value="30">
+                                <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                                    <span class="text-muted" style="font-size: 0.875rem;">10 (Fast)</span>
+                                    <span class="text-muted" style="font-size: 0.875rem;">50 (Best)</span>
+                                </div>
+                            </div>
+
+                            <!-- Guidance Scale -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Guidance Scale: <strong id="guidance-value">3.0</strong>
+                                    <span class="text-muted" style="font-weight: normal;">(Prompt Adherence)</span>
+                                </label>
+                                <input type="range" id="guidance-scale" class="form-range" min="1.0" max="5.0"
+                                    value="3.0" step="0.1">
+                                <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                                    <span class="text-muted" style="font-size: 0.875rem;">1.0 (Creative)</span>
+                                    <span class="text-muted" style="font-size: 0.875rem;">5.0 (Precise)</span>
+                                </div>
+                            </div>
+
+                            <!-- Seed -->
+                            <div class="form-group">
+                                <label class="form-label">Seed (Optional)</label>
+                                <div class="flex gap-1">
+                                    <input type="number" id="seed" class="form-input" placeholder="Random"
+                                        style="flex: 1;">
+                                    <button type="button" id="random-seed" class="btn btn-secondary">
+                                        🎲 Random
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" id="generate-btn" class="btn btn-primary"
+                                style="width: 100%; font-size: 1.125rem; padding: 1rem;">
+                                🎬 Generate Video
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Video Preview -->
+                    <div id="video-preview" class="card mt-2 hidden">
+                        <div class="card-header">
+                            <h3 class="card-title">🎥 Generated Video</h3>
+                        </div>
+                        <div class="video-container">
+                            <video id="video-player" class="video-player" controls></video>
+                        </div>
+                        <div class="flex gap-1 mt-1">
+                            <a id="download-btn" class="btn btn-primary" style="flex: 1;" download>
+                                💾 Download Video
+                            </a>
+                            <button id="new-generation-btn" class="btn btn-secondary">
+                                ✨ New Generation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Status & Queue -->
+                <div>
+                    <!-- Current Job Status -->
+                    <div id="job-status" class="card hidden">
+                        <div class="card-header">
+                            <h3 class="card-title">📊 Job Status</h3>
+                        </div>
+                        <div id="job-status-content">
+                            <!-- Status will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- GPU Status -->
+                    <div class="card mt-2">
+                        <div class="card-header">
+                            <h3 class="card-title">🖥️ GPU Status</h3>
+                        </div>
+                        <div id="gpu-status">
+                            <!-- GPU cards will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Queue Info -->
+                    <div class="card mt-2">
+                        <div class="card-header">
+                            <h3 class="card-title">⏳ Queue Info</h3>
+                        </div>
+                        <div style="font-size: 0.875rem;">
+                            <div class="flex justify-between mb-1">
+                                <span class="text-muted">In Queue:</span>
+                                <strong id="queue-length">0</strong>
+                            </div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-muted">Running:</span>
+                                <strong id="running-jobs">0</strong>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-muted">Completed:</span>
+                                <strong id="completed-jobs">0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/frontend/js/app.js"></script>
+    <script src="/frontend/js/text-to-video.js"></script>
+</body>
+
+</html>
